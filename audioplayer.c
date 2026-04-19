@@ -5,9 +5,21 @@
 #define WIDTH 900
 #define HEIGTH 500
 int main(void){
-	InitWindow(WIDTH, HEIGTH, "deneme");
-	Texture2D play_button = LoadTexture("resources/play-button.png");//Play Button texture	
-	Texture2D pause_button = LoadTexture("resources/pause-Button.png");//Pause button texture
+	const float buttonSize = 50; //float size for every button
+
+	InitWindow(WIDTH, HEIGTH, "AudioPlayer");
+	Image pause = LoadImage("resources/pause-Button.png");
+	Image play = LoadImage("resources/play-button.png");
+	
+	//resizing images
+	ImageResize(&pause, buttonSize,buttonSize);
+	ImageResize(&play,buttonSize,buttonSize);
+	//to texture
+	Texture2D play_button = LoadTextureFromImage(play);
+	UnloadImage(play);
+	Texture2D pause_button = LoadTextureFromImage(pause);
+
+
 	Texture2D activeTexture = pause_button;
 
 	BASS_Init(-1,44100,0,NULL,NULL);//sets audio output
@@ -15,8 +27,8 @@ int main(void){
 	float buttonHeight = ((float) HEIGTH/4)*3;
 	float buttonWidth = buttonHeight;
 //      PLAY BUTTON	
-	Rectangle playSource = {0,0,128,128};
-	Rectangle playBound = {(float) WIDTH/2,200,128,128};
+	Rectangle playSource = {0,0,buttonSize,buttonSize};
+	Rectangle playBound = {(float) WIDTH/2,200,buttonSize,buttonSize}; //TODO positioning
 	int playButtonState = 0;
 	bool playButtonAction = false;
 
@@ -30,7 +42,7 @@ int main(void){
 	while(!WindowShouldClose()){
 		mousePoint = GetMousePosition();
 
-
+		
 		BeginDrawing();
 		ClearBackground(GetColor(0x4d5156));
 		DrawTexturePro(activeTexture,playSource,playBound,(Vector2){0,0},0, WHITE);
